@@ -147,6 +147,29 @@ data class PlannedSourceSet(val name: String, val depth: Int, val isTest: Boolea
 }
 
 /**
+ * Suggests the package of the generated classes from the module directory name:
+ * lowercased, with characters that are not allowed in a package name dropped,
+ * e.g. `composeApp` → `composeapp`, `my-lib` → `mylib`, `2d-engine` → `_2dengine`.
+ * Returns an empty string (the default package) when nothing usable is left or the result
+ * is a Kotlin hard keyword.
+ */
+fun defaultKmpPackageName(moduleName: String): String {
+    // ASCII only, to match the package validation of the dialog
+    val name = moduleName.lowercase().filter { it in 'a'..'z' || it in '0'..'9' || it == '_' }
+    return when {
+        name.isEmpty() || name in KOTLIN_HARD_KEYWORDS -> ""
+        name.first().isDigit() -> "_$name"
+        else -> name
+    }
+}
+
+private val KOTLIN_HARD_KEYWORDS = setOf(
+    "as", "break", "class", "continue", "do", "else", "false", "for", "fun", "if", "in", "interface",
+    "is", "null", "object", "package", "return", "super", "this", "throw", "true", "try", "typealias",
+    "typeof", "val", "var", "when", "while"
+)
+
+/**
  * Computes the source sets of a KMP module following the Kotlin default hierarchy template:
  * `commonMain` → `webMain`/`nativeMain` → `appleMain`/`linuxMain`/… → `iosMain`/… → per-target source sets.
  * A shared group is included only when at least one of the given targets belongs to it.

@@ -40,7 +40,7 @@ class CreateKmpSourceSetsDialog(
         "Include custom source sets: ${scriptInfo.customSourceSets.joinToString()}",
         true
     )
-    private val packageField = JBTextField(20)
+    private val packageField = JBTextField(defaultKmpPackageName(moduleDir.name), 20)
     private val previewArea = JBTextArea().apply {
         isEditable = false
         font = Font(Font.MONOSPACED, Font.PLAIN, UIUtil.getLabelFont().size)
@@ -135,7 +135,7 @@ class CreateKmpSourceSetsDialog(
             add(JPanel(FlowLayout(FlowLayout.LEFT, 0, 0)).apply { add(includeTestsCheckBox) })
             add(JPanel(FlowLayout(FlowLayout.LEFT, 0, 0)).apply { add(includeCustomCheckBox) })
             add(JPanel(FlowLayout(FlowLayout.LEFT, 0, 0)).apply {
-                add(JBLabel("Package (empty for default): "))
+                add(JBLabel("Package (defaults to the module name, empty for the default package): "))
                 add(packageField)
             })
         }

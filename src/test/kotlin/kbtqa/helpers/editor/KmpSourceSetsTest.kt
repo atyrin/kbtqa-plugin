@@ -77,6 +77,19 @@ class KmpSourceSetsTest {
     }
 
     @Test
+    fun `default package is derived from the module name`() {
+        assertEquals("shared", defaultKmpPackageName("shared"))
+        assertEquals("composeapp", defaultKmpPackageName("composeApp"))
+        assertEquals("mylib", defaultKmpPackageName("my-lib"))
+        assertEquals("my_lib", defaultKmpPackageName("my_lib"))
+        assertEquals("corenetwork", defaultKmpPackageName("core.network"))
+        assertEquals("_2dengine", defaultKmpPackageName("2d-engine"))
+        assertEquals("", defaultKmpPackageName("---"))
+        assertEquals("berlib", defaultKmpPackageName("über-lib"))
+        assertEquals("", defaultKmpPackageName("object"))
+    }
+
+    @Test
     fun `targets directly under common get their own sections`() {
         assertEquals(
             listOf("JVM & Android", "Web", "WASI", "iOS", "macOS", "tvOS", "watchOS", "Linux", "Windows (MinGW)", "Android Native"),

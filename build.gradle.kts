@@ -44,6 +44,7 @@ intellijPlatform {
         }
 
         changeNotes = """
+      Create KMP Source Sets pre-fills the package with the module name<br>
       Add Maven support: pom.xml helpers for repositories, properties, Kotlin plugin, compiler plugins, JDK toolchain and kotlin.version; Maven versions in Show Tool Versions; Prepare Upload leaves out nested build and target directories on Windows too (1.7.0)<br>
       Add Create KMP Source Sets QA helper, update the Gradle properties list (1.6.0)<br>
       Add skills wizard (1.5.0)
