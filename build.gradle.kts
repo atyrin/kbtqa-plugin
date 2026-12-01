@@ -1,10 +1,9 @@
-import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.4.20"
-    id("org.jetbrains.intellij.platform") version "2.19.0"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0-RC2"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 repositories {
@@ -25,9 +24,7 @@ kotlin {
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
     intellijPlatform {
-        intellijIdea("2025.2"){
-            type = IntelliJPlatformType.IntellijIdeaCommunity
-        }
+        intellijIdea("2026.1")
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
 
         // Add necessary plugin dependencies for compilation here, example:
@@ -47,7 +44,7 @@ intellijPlatform {
         }
 
         changeNotes = """
-      Add Maven support: pom.xml helpers for repositories, properties, Kotlin plugin, compiler plugins, JDK toolchain and kotlin.version; Maven versions in Show Tool Versions; Prepare Upload leaves out nested build and target directories on Windows too<br>
+      Add Maven support: pom.xml helpers for repositories, properties, Kotlin plugin, compiler plugins, JDK toolchain and kotlin.version; Maven versions in Show Tool Versions; Prepare Upload leaves out nested build and target directories on Windows too (1.7.0)<br>
       Add Create KMP Source Sets QA helper, update the Gradle properties list (1.6.0)<br>
       Add skills wizard (1.5.0)
     """.trimIndent()

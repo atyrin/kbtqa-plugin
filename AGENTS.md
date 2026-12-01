@@ -50,7 +50,7 @@ Version numbers are deliberately not duplicated here — read them from the sour
 `gradle.properties` (`pluginSinceBuild`).
 
 - **Language**: Kotlin. **Build system**: Gradle Kotlin DSL with the IntelliJ Platform Gradle Plugin
-- **Target platform**: IntelliJ IDEA Community. `sinceBuild` is read from `pluginSinceBuild` in
+- **Target platform**: IntelliJ IDEA (unified distribution). `sinceBuild` is read from `pluginSinceBuild` in
   `gradle.properties` — change it there, never hardcode it in `build.gradle.kts`
 - **Kotlin API level**: `apiVersion` is pinned *below* the compiler's own version in `build.gradle.kts`
   as a workaround for [KT-79354](https://youtrack.jetbrains.com/issue/KT-79354). **Do not use language
